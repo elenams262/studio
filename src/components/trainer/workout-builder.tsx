@@ -1,6 +1,6 @@
 'use client';
 
-import { GripVertical, PlusCircle, Trash2 } from 'lucide-react';
+import { GripVertical, PlusCircle, Trash2, Video } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -52,6 +52,7 @@ export default function WorkoutBuilder() {
                       {exercise.muscleGroup}
                     </p>
                   </div>
+                  {exercise.videoUrl && <Video className="h-4 w-4 text-muted-foreground" />}
                   <Badge variant="outline">{exercise.type}</Badge>
                 </div>
               ))}
@@ -97,6 +98,10 @@ export default function WorkoutBuilder() {
                                     <Label htmlFor={`rest-${dayIndex}-${exIndex}`}>Descanso</Label>
                                     <Input id={`rest-${dayIndex}-${exIndex}`} defaultValue={item.rest} />
                                 </div>
+                                </div>
+                                <div className="grid gap-1.5 mt-2">
+                                    <Label htmlFor={`video-url-${dayIndex}-${exIndex}`}>URL del Video (Opcional)</Label>
+                                    <Input id={`video-url-${dayIndex}-${exIndex}`} defaultValue={exercise?.videoUrl} placeholder="https://youtube.com/..." />
                                 </div>
                             </div>
                         </div>

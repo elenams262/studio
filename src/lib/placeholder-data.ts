@@ -4,6 +4,7 @@ export type Exercise = {
   type: 'Fuerza' | 'Cardio' | 'Estiramiento';
   muscleGroup: string;
   equipment: string;
+  videoUrl?: string;
 };
 
 export type Client = {
@@ -39,8 +40,8 @@ export type ActivityLog = {
 };
 
 export const exercises: Exercise[] = [
-  { id: 'ex01', name: 'Press de Banca', type: 'Fuerza', muscleGroup: 'Pecho', equipment: 'Barra' },
-  { id: 'ex02', name: 'Sentadilla', type: 'Fuerza', muscleGroup: 'Piernas', equipment: 'Barra' },
+  { id: 'ex01', name: 'Press de Banca', type: 'Fuerza', muscleGroup: 'Pecho', equipment: 'Barra', videoUrl: 'https://www.youtube.com/watch?v=SCVCL1v9pZE' },
+  { id: 'ex02', name: 'Sentadilla', type: 'Fuerza', muscleGroup: 'Piernas', equipment: 'Barra', videoUrl: 'https://www.youtube.com/watch?v=sS_y_s_e-hI' },
   { id: 'ex03', name: 'Peso Muerto', type: 'Fuerza', muscleGroup: 'Espalda', equipment: 'Barra' },
   { id: 'ex04', name: 'Press Militar', type: 'Fuerza', muscleGroup: 'Hombros', equipment: 'Mancuernas' },
   { id: 'ex05', name: 'Dominadas', type: 'Fuerza', muscleGroup: 'Espalda', equipment: 'Peso Corporal' },

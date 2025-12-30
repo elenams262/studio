@@ -18,7 +18,8 @@ import {
 import { exercises, workoutPlans } from "@/lib/placeholder-data";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle } from "lucide-react";
+import { CheckCircle, Video } from "lucide-react";
+import Link from "next/link";
 
 export default function ClientDashboard() {
   const assignedPlan = workoutPlans[0];
@@ -75,7 +76,17 @@ export default function ClientDashboard() {
                                 {item.sets} series x {item.reps} repeticiones, {item.rest} de descanso
                             </p>
                           </div>
-                          <Badge variant="secondary">{exercise?.muscleGroup}</Badge>
+                          <div className="flex items-center gap-2">
+                            {exercise?.videoUrl && (
+                                <Button asChild variant="outline" size="icon">
+                                    <Link href={exercise.videoUrl} target="_blank">
+                                        <Video className="h-4 w-4" />
+                                        <span className="sr-only">Ver video</span>
+                                    </Link>
+                                </Button>
+                            )}
+                            <Badge variant="secondary">{exercise?.muscleGroup}</Badge>
+                          </div>
                         </div>
                       )
                     })}
