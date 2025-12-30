@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "login-hero",
+      "description": "A person working out in a modern gym with weights.",
+      "imageUrl": "https://images.unsplash.com/photo-1548690312-e3b507d8c110?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxneW0lMjBmaXRuZXNzfGVufDB8fHx8MTc2NzA4MjU3NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gym fitness"
+    }
+  ]
 }
