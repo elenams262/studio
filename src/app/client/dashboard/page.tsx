@@ -26,10 +26,10 @@ export default function ClientDashboard() {
   if (!assignedPlan) {
     return (
       <>
-        <PageHeader title="My Workout" />
+        <PageHeader title="Mi Entrenamiento" />
         <Card>
           <CardContent className="pt-6">
-            <p>You don't have a workout plan assigned yet. Please contact your trainer.</p>
+            <p>Aún no tienes un plan de entrenamiento asignado. Por favor, contacta a tu entrenador.</p>
           </CardContent>
         </Card>
       </>
@@ -39,12 +39,12 @@ export default function ClientDashboard() {
   return (
     <>
       <PageHeader
-        title="My Workout"
-        description={`Today's focus: ${assignedPlan.name}`}
+        title="Mi Entrenamiento"
+        description={`Enfoque de hoy: ${assignedPlan.name}`}
       >
         <Button className="bg-accent hover:bg-accent/90">
             <CheckCircle className="mr-2 h-4 w-4"/>
-            Log Today's Workout
+            Registrar Entrenamiento de Hoy
         </Button>
       </PageHeader>
 
@@ -58,7 +58,7 @@ export default function ClientDashboard() {
             {assignedPlan.days.map((day, index) => (
               <AccordionItem value={`item-${index}`} key={day.day}>
                 <AccordionTrigger className="text-lg font-semibold font-headline">
-                  Day {day.day}: {day.name}
+                  Día {day.day}: {day.name}
                 </AccordionTrigger>
                 <AccordionContent>
                   <div className="space-y-4 pt-2">
@@ -72,7 +72,7 @@ export default function ClientDashboard() {
                                 {exercise?.name}
                             </label>
                             <p className="text-muted-foreground">
-                                {item.sets} sets x {item.reps} reps, {item.rest} rest
+                                {item.sets} series x {item.reps} repeticiones, {item.rest} de descanso
                             </p>
                           </div>
                           <Badge variant="secondary">{exercise?.muscleGroup}</Badge>

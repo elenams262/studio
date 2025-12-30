@@ -30,13 +30,13 @@ export default function WorkoutsPage() {
   return (
     <>
       <PageHeader
-        title="Workout Plans"
-        description="Create, manage, and assign workout plans."
+        title="Planes de Entrenamiento"
+        description="Crea, gestiona y asigna planes de entrenamiento."
       >
         <Link href="/trainer/workouts/builder" passHref>
           <Button className="bg-accent hover:bg-accent/90">
             <PlusCircle className="mr-2 h-4 w-4" />
-            Create New Plan
+            Crear Nuevo Plan
           </Button>
         </Link>
       </PageHeader>
@@ -63,11 +63,11 @@ export default function WorkoutsPage() {
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                      <DropdownMenuItem>Assign to Client</DropdownMenuItem>
-                      <Link href="/trainer/workouts/builder" passHref><DropdownMenuItem>Edit</DropdownMenuItem></Link>
+                      <DropdownMenuLabel>Acciones</DropdownMenuLabel>
+                      <DropdownMenuItem>Asignar a Cliente</DropdownMenuItem>
+                      <Link href="/trainer/workouts/builder" passHref><DropdownMenuItem>Editar</DropdownMenuItem></Link>
                       <DropdownMenuItem className="text-destructive">
-                        Delete
+                        Eliminar
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -77,18 +77,18 @@ export default function WorkoutsPage() {
               <CardContent className="flex-grow">
                 {plan.days.map(day => (
                   <div key={day.day} className="mb-2">
-                    <Badge variant="secondary" className="font-semibold">Day {day.day}: {day.name}</Badge>
+                    <Badge variant="secondary" className="font-semibold">Día {day.day}: {day.name}</Badge>
                   </div>
                 ))}
               </CardContent>
               <CardFooter className="flex justify-between text-sm text-muted-foreground">
                 <div className="flex items-center gap-1">
                   <ClipboardList className="h-4 w-4" />
-                  <span>{totalExercises} Exercises</span>
+                  <span>{totalExercises} Ejercicios</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <Users className="h-4 w-4" />
-                  <span>{assignedClients} Clients</span>
+                  <span>{assignedClients} Clientes</span>
                 </div>
               </CardFooter>
             </Card>

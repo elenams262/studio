@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  Dumbbell,
   LayoutDashboard,
   LogOut,
   Settings,
@@ -23,10 +22,11 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Logo } from '@/components/logo';
 
 const navItems = [
-  { href: '/client/dashboard', icon: LayoutDashboard, label: 'Workout' },
-  { href: '/client/progress', icon: BarChart, label: 'Progress' },
+  { href: '/client/dashboard', icon: LayoutDashboard, label: 'Mi Entrenamiento' },
+  { href: '/client/progress', icon: BarChart, label: 'Mi Progreso' },
 ];
 
 export default function ClientLayout({
@@ -41,9 +41,9 @@ export default function ClientLayout({
       <Sidebar side="left" variant="sidebar" collapsible="icon">
         <SidebarHeader className="p-4">
           <Link href="/client/dashboard" className="flex items-center gap-2">
-            <Dumbbell className="w-8 h-8 text-sidebar-primary" />
+            <Logo className="w-8 h-8 text-sidebar-primary" />
             <span className="font-bold text-lg text-sidebar-primary font-headline group-data-[collapsible=icon]:hidden">
-              Fitness Hub
+              Calibrado Corporal
             </span>
           </Link>
         </SidebarHeader>
@@ -68,17 +68,17 @@ export default function ClientLayout({
           <SidebarMenu>
              <SidebarMenuItem>
                 <Link href="#" legacyBehavior passHref>
-                    <SidebarMenuButton tooltip={{children: "Settings"}}>
+                    <SidebarMenuButton tooltip={{children: "Ajustes"}}>
                         <Settings />
-                        <span>Settings</span>
+                        <span>Ajustes</span>
                     </SidebarMenuButton>
                 </Link>
             </SidebarMenuItem>
              <SidebarMenuItem>
                 <Link href="/" legacyBehavior passHref>
-                    <SidebarMenuButton tooltip={{children: "Logout"}}>
+                    <SidebarMenuButton tooltip={{children: "Cerrar Sesión"}}>
                         <LogOut />
-                        <span>Logout</span>
+                        <span>Cerrar Sesión</span>
                     </SidebarMenuButton>
                 </Link>
             </SidebarMenuItem>
@@ -91,7 +91,7 @@ export default function ClientLayout({
               </Avatar>
               <div className="flex flex-col group-data-[collapsible=icon]:hidden">
                 <span className="text-sm font-medium text-sidebar-foreground">Jane Doe</span>
-                <span className="text-xs text-sidebar-foreground/70">Client</span>
+                <span className="text-xs text-sidebar-foreground/70">Cliente</span>
               </div>
           </div>
         </SidebarFooter>
@@ -99,7 +99,7 @@ export default function ClientLayout({
       <SidebarInset>
         <header className="flex items-center justify-between p-4 border-b bg-card md:justify-end">
             <SidebarTrigger className="md:hidden"/>
-            <p className="text-sm font-medium">Ready to train, Jane!</p>
+            <p className="text-sm font-medium">¡Lista para entrenar, Jane!</p>
         </header>
         <main className="p-4 sm:p-6 lg:p-8 animate-in fade-in-50 duration-300">
             {children}

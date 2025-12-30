@@ -1,6 +1,6 @@
 'use client';
 
-import { GripVertical, PlusCircle, Trash2, Dumbbell } from 'lucide-react';
+import { GripVertical, PlusCircle, Trash2 } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -33,9 +33,9 @@ export default function WorkoutBuilder() {
       {/* Exercises List */}
       <Card className="lg:col-span-1">
         <CardHeader>
-          <CardTitle>Exercises</CardTitle>
-          <CardDescription>Drag exercises to the plan on the right.</CardDescription>
-          <Input placeholder="Search exercises..." />
+          <CardTitle>Ejercicios</CardTitle>
+          <CardDescription>Arrastra ejercicios al plan de la derecha.</CardDescription>
+          <Input placeholder="Buscar ejercicios..." />
         </CardHeader>
         <CardContent>
           <ScrollArea className="h-[600px]">
@@ -70,7 +70,7 @@ export default function WorkoutBuilder() {
           {plan.days.map((day, dayIndex) => (
             <div key={day.day} className="p-4 border rounded-lg space-y-4 bg-background/50">
               <div className="flex justify-between items-center">
-                 <h3 className="font-bold text-lg">Day {day.day}: {day.name}</h3>
+                 <h3 className="font-bold text-lg">Día {day.day}: {day.name}</h3>
                  <Button variant="ghost" size="icon" className="text-muted-foreground"><Trash2 className="h-4 w-4"/></Button>
               </div>
 
@@ -86,15 +86,15 @@ export default function WorkoutBuilder() {
                                 <p className="font-semibold text-primary">{exercise?.name}</p>
                                 <div className="grid sm:grid-cols-3 gap-4 mt-2">
                                 <div className="grid gap-1.5">
-                                    <Label htmlFor={`sets-${dayIndex}-${exIndex}`}>Sets</Label>
+                                    <Label htmlFor={`sets-${dayIndex}-${exIndex}`}>Series</Label>
                                     <Input id={`sets-${dayIndex}-${exIndex}`} type="number" defaultValue={item.sets} />
                                 </div>
                                 <div className="grid gap-1.5">
-                                    <Label htmlFor={`reps-${dayIndex}-${exIndex}`}>Reps</Label>
+                                    <Label htmlFor={`reps-${dayIndex}-${exIndex}`}>Repeticiones</Label>
                                     <Input id={`reps-${dayIndex}-${exIndex}`} defaultValue={item.reps} />
                                 </div>
                                 <div className="grid gap-1.5">
-                                    <Label htmlFor={`rest-${dayIndex}-${exIndex}`}>Rest</Label>
+                                    <Label htmlFor={`rest-${dayIndex}-${exIndex}`}>Descanso</Label>
                                     <Input id={`rest-${dayIndex}-${exIndex}`} defaultValue={item.rest} />
                                 </div>
                                 </div>
@@ -106,13 +106,13 @@ export default function WorkoutBuilder() {
               </div>
                 <Button variant="outline" className="w-full">
                     <PlusCircle className="mr-2 h-4 w-4"/>
-                    Add Exercise
+                    Añadir Ejercicio
                 </Button>
             </div>
           ))}
             <Button variant="outline" className="w-full border-dashed">
                 <PlusCircle className="mr-2 h-4 w-4"/>
-                Add Day
+                Añadir Día
             </Button>
         </CardContent>
       </Card>

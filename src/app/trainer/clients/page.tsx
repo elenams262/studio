@@ -4,7 +4,6 @@ import { useState } from 'react';
 import {
   Copy,
   MoreHorizontal,
-  PlusCircle,
   UserPlus,
 } from 'lucide-react';
 
@@ -53,7 +52,7 @@ export default function ClientsPage() {
   const { toast } = useToast();
 
   const generateKey = () => {
-    const key = `FHUB-${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
+    const key = `CC-${Math.random().toString(36).substring(2, 10).toUpperCase()}`;
     setGeneratedKey(key);
     setIsAlertOpen(true);
   };
@@ -61,37 +60,37 @@ export default function ClientsPage() {
   const copyKey = () => {
     navigator.clipboard.writeText(generatedKey);
     toast({
-      title: 'Copied to clipboard!',
-      description: 'The key has been copied to your clipboard.',
+      title: '¡Copiado al portapapeles!',
+      description: 'La clave ha sido copiada a tu portapapeles.',
     });
   };
 
   return (
     <>
       <PageHeader
-        title="Clients"
-        description="Manage your clients and generate access keys."
+        title="Clientes"
+        description="Gestiona tus clientes y genera claves de acceso."
       >
         <Button onClick={generateKey} className="bg-accent hover:bg-accent/90">
           <UserPlus className="mr-2 h-4 w-4" />
-          Generate Key
+          Generar Clave
         </Button>
       </PageHeader>
 
       <Card>
         <CardHeader>
-          <CardTitle>Client List</CardTitle>
+          <CardTitle>Lista de Clientes</CardTitle>
         </CardHeader>
         <CardContent>
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Name</TableHead>
+                <TableHead>Nombre</TableHead>
                 <TableHead>Email</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Last Active</TableHead>
+                <TableHead>Estado</TableHead>
+                <TableHead>Última Actividad</TableHead>
                 <TableHead>
-                  <span className="sr-only">Actions</span>
+                  <span className="sr-only">Acciones</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -102,9 +101,9 @@ export default function ClientsPage() {
                   <TableCell>{client.email}</TableCell>
                   <TableCell>
                     {client.planId ? (
-                      <Badge variant="default">Active Plan</Badge>
+                      <Badge variant="default">Plan Activo</Badge>
                     ) : (
-                      <Badge variant="secondary">No Plan</Badge>
+                      <Badge variant="secondary">Sin Plan</Badge>
                     )}
                   </TableCell>
                   <TableCell>{client.lastActive}</TableCell>
@@ -121,11 +120,11 @@ export default function ClientsPage() {
                         </Button>
                       </DropdownMenuTrigger>
                       <DropdownMenuContent align="end">
-                        <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                        <DropdownMenuItem>Assign Plan</DropdownMenuItem>
-                        <DropdownMenuItem>View Progress</DropdownMenuItem>
+                        <DropdownMenuLabel>Acciones</DropdownMenuLabel>
+                        <DropdownMenuItem>Asignar Plan</DropdownMenuItem>
+                        <DropdownMenuItem>Ver Progreso</DropdownMenuItem>
                         <DropdownMenuItem className="text-destructive">
-                          Remove Client
+                          Eliminar Cliente
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -140,15 +139,15 @@ export default function ClientsPage() {
       <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>New Client Access Key</AlertDialogTitle>
+            <AlertDialogTitle>Nueva Clave de Acceso para Cliente</AlertDialogTitle>
             <AlertDialogDescription>
-              Share this key with your new client. They will use it to
-              register.
+              Comparte esta clave con tu nuevo cliente. La usará para
+              registrarse.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <div className="relative">
             <Label htmlFor="access-key" className="sr-only">
-              Access Key
+              Clave de Acceso
             </Label>
             <Input id="access-key" readOnly value={generatedKey} className="pr-10" />
             <Button
@@ -161,9 +160,9 @@ export default function ClientsPage() {
             </Button>
           </div>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction onClick={() => setIsAlertOpen(false)}>
-              Done
+              Hecho
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

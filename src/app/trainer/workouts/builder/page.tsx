@@ -7,12 +7,12 @@ export default function BuilderPage() {
   return (
     <>
       <PageHeader
-        title="Workout Plan Builder"
-        description="Drag and drop exercises to build a custom plan."
+        title="Creador de Planes de Entrenamiento"
+        description="Arrastra y suelta ejercicios para crear un plan personalizado."
       >
         <Button>
           <Save className="mr-2 h-4 w-4" />
-          Save Plan
+          Guardar Plan
         </Button>
       </PageHeader>
 

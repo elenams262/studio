@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Dumbbell } from 'lucide-react';
 
 import {
   Card,
@@ -13,6 +12,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { LoginForm } from '@/components/auth-forms';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Logo } from '@/components/logo';
 
 export default function AuthPage() {
   const loginImage = PlaceHolderImages.find(p => p.id === 'login-hero');
@@ -33,23 +33,23 @@ export default function AuthPage() {
       <div className="flex items-center justify-center py-12">
         <div className="mx-auto grid w-[350px] gap-6">
           <div className="grid gap-2 text-center">
-            <Dumbbell className="h-10 w-10 mx-auto text-primary" />
-            <h1 className="text-3xl font-bold font-headline text-primary">Fitness Hub</h1>
+            <Logo className="h-10 w-10 mx-auto text-primary" />
+            <h1 className="text-3xl font-bold font-headline text-primary">Calibrado Corporal</h1>
             <p className="text-balance text-muted-foreground">
-              Your central place for workout management
+              Tu lugar central para la gestión de entrenamientos
             </p>
           </div>
           <Tabs defaultValue="client" className="w-full">
             <TabsList className="grid w-full grid-cols-2">
-              <TabsTrigger value="client">Client</TabsTrigger>
-              <TabsTrigger value="trainer">Trainer</TabsTrigger>
+              <TabsTrigger value="client">Cliente</TabsTrigger>
+              <TabsTrigger value="trainer">Entrenador</TabsTrigger>
             </TabsList>
             <TabsContent value="client">
               <Card className="border-0 shadow-none">
                 <CardHeader>
-                  <CardTitle>Client Login</CardTitle>
+                  <CardTitle>Acceso Cliente</CardTitle>
                   <CardDescription>
-                    Enter your credentials to access your workout plan.
+                    Ingresa tus credenciales para acceder a tu plan.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -57,9 +57,9 @@ export default function AuthPage() {
                 </CardContent>
                 <CardFooter className="flex flex-col items-start gap-4">
                   <div className="text-sm">
-                    Don&apos;t have an account?{' '}
+                    ¿No tienes una cuenta?{' '}
                     <Link href="/register" className="underline text-primary font-semibold">
-                      Register
+                      Regístrate
                     </Link>
                   </div>
                 </CardFooter>
@@ -68,9 +68,9 @@ export default function AuthPage() {
             <TabsContent value="trainer">
               <Card className="border-0 shadow-none">
                 <CardHeader>
-                  <CardTitle>Trainer Login</CardTitle>
+                  <CardTitle>Acceso Entrenador</CardTitle>
                   <CardDescription>
-                    Access your dashboard to manage clients and workouts.
+                    Accede a tu panel para gestionar clientes y entrenamientos.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>

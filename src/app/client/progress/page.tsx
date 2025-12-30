@@ -37,7 +37,7 @@ import { Badge } from '@/components/ui/badge';
 
 const chartConfig = {
   workouts: {
-    label: 'Workouts',
+    label: 'Entrenamientos',
     color: 'hsl(var(--primary))',
   },
 };
@@ -46,28 +46,28 @@ export default function ProgressPage() {
   return (
     <>
       <PageHeader
-        title="My Progress"
-        description="Review your workout history and track your performance."
+        title="Mi Progreso"
+        description="Revisa tu historial de entrenamientos y sigue tu rendimiento."
       />
       <Tabs defaultValue="history">
         <TabsList className="mb-4">
-          <TabsTrigger value="history">History</TabsTrigger>
-          <TabsTrigger value="charts">Charts</TabsTrigger>
+          <TabsTrigger value="history">Historial</TabsTrigger>
+          <TabsTrigger value="charts">Gráficos</TabsTrigger>
         </TabsList>
         <TabsContent value="history">
           <Card>
             <CardHeader>
-              <CardTitle>Workout History</CardTitle>
-              <CardDescription>A log of your completed workouts.</CardDescription>
+              <CardTitle>Historial de Entrenamientos</CardTitle>
+              <CardDescription>Un registro de tus entrenamientos completados.</CardDescription>
             </CardHeader>
             <CardContent>
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Date</TableHead>
-                    <TableHead>Workout</TableHead>
-                    <TableHead>Duration</TableHead>
-                    <TableHead className="text-right">Feeling</TableHead>
+                    <TableHead>Fecha</TableHead>
+                    <TableHead>Entrenamiento</TableHead>
+                    <TableHead>Duración</TableHead>
+                    <TableHead className="text-right">Sensación</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -87,7 +87,7 @@ export default function ProgressPage() {
                           }
                           className="capitalize"
                         >
-                          {log.satisfaction}
+                          {log.satisfaction === 'good' ? 'Buena' : log.satisfaction === 'neutral' ? 'Normal' : 'Mala'}
                         </Badge>
                       </TableCell>
                     </TableRow>
@@ -100,9 +100,9 @@ export default function ProgressPage() {
         <TabsContent value="charts">
           <Card>
             <CardHeader>
-              <CardTitle>Monthly Activity</CardTitle>
+              <CardTitle>Actividad Mensual</CardTitle>
               <CardDescription>
-                Workouts completed per month this year.
+                Entrenamientos completados por mes este año.
               </CardDescription>
             </CardHeader>
             <CardContent>

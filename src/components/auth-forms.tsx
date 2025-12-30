@@ -32,20 +32,20 @@ export function LoginForm({ isTrainer = false }: { isTrainer?: boolean }) {
       </div>
       <div className="grid gap-2">
         <div className="flex items-center">
-          <Label htmlFor="password">Password</Label>
+          <Label htmlFor="password">Contraseña</Label>
           {!isTrainer && (
             <Link
               href="#"
               className="ml-auto inline-block text-sm underline"
             >
-              Forgot your password?
+              ¿Olvidaste tu contraseña?
             </Link>
           )}
         </div>
         <Input id="password" type="password" required defaultValue="password" />
       </div>
       <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
-        Login
+        Iniciar Sesión
       </Button>
     </form>
   );
@@ -62,7 +62,7 @@ export function RegisterForm() {
   return (
     <form onSubmit={handleSubmit} className="grid gap-4">
       <div className="grid gap-2">
-        <Label htmlFor="full-name">Full Name</Label>
+        <Label htmlFor="full-name">Nombre Completo</Label>
         <Input id="full-name" placeholder="John Doe" required />
       </div>
       <div className="grid gap-2">
@@ -75,15 +75,15 @@ export function RegisterForm() {
         />
       </div>
       <div className="grid gap-2">
-        <Label htmlFor="password">Password</Label>
+        <Label htmlFor="password">Contraseña</Label>
         <Input id="password" type="password" required />
       </div>
       <div className="grid gap-2">
-        <Label htmlFor="access-key">Unique Access Key</Label>
-        <Input id="access-key" placeholder="Paste your key here" required />
+        <Label htmlFor="access-key">Clave de Acceso Única</Label>
+        <Input id="access-key" placeholder="Pega tu clave aquí" required />
       </div>
       <Button type="submit" className="w-full bg-primary hover:bg-primary/90">
-        Create an account
+        Crear una cuenta
       </Button>
     </form>
   );

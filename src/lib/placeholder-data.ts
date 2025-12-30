@@ -1,7 +1,7 @@
 export type Exercise = {
   id: string;
   name: string;
-  type: 'Strength' | 'Cardio' | 'Stretching';
+  type: 'Fuerza' | 'Cardio' | 'Estiramiento';
   muscleGroup: string;
   equipment: string;
 };
@@ -39,65 +39,65 @@ export type ActivityLog = {
 };
 
 export const exercises: Exercise[] = [
-  { id: 'ex01', name: 'Bench Press', type: 'Strength', muscleGroup: 'Chest', equipment: 'Barbell' },
-  { id: 'ex02', name: 'Squat', type: 'Strength', muscleGroup: 'Legs', equipment: 'Barbell' },
-  { id: 'ex03', name: 'Deadlift', type: 'Strength', muscleGroup: 'Back', equipment: 'Barbell' },
-  { id: 'ex04', name: 'Overhead Press', type: 'Strength', muscleGroup: 'Shoulders', equipment: 'Dumbbells' },
-  { id: 'ex05', name: 'Pull Ups', type: 'Strength', muscleGroup: 'Back', equipment: 'Bodyweight' },
-  { id: 'ex06', name: 'Running', type: 'Cardio', muscleGroup: 'Full Body', equipment: 'Treadmill' },
-  { id: 'ex07', name: 'Bicep Curls', type: 'Strength', muscleGroup: 'Arms', equipment: 'Dumbbells' },
-  { id: 'ex08', name: 'Tricep Dips', type: 'Strength', muscleGroup: 'Arms', equipment: 'Bodyweight' },
-  { id: 'ex09', name: 'Leg Press', type: 'Strength', muscleGroup: 'Legs', equipment: 'Machine' },
-  { id: 'ex10', name: 'Hamstring Stretch', type: 'Stretching', muscleGroup: 'Legs', equipment: 'Bodyweight' },
-  { id: 'ex11', name: 'Plank', type: 'Strength', muscleGroup: 'Core', equipment: 'Bodyweight' },
-  { id: 'ex12', name: 'Crunches', type: 'Strength', muscleGroup: 'Core', equipment: 'Bodyweight' },
+  { id: 'ex01', name: 'Press de Banca', type: 'Fuerza', muscleGroup: 'Pecho', equipment: 'Barra' },
+  { id: 'ex02', name: 'Sentadilla', type: 'Fuerza', muscleGroup: 'Piernas', equipment: 'Barra' },
+  { id: 'ex03', name: 'Peso Muerto', type: 'Fuerza', muscleGroup: 'Espalda', equipment: 'Barra' },
+  { id: 'ex04', name: 'Press Militar', type: 'Fuerza', muscleGroup: 'Hombros', equipment: 'Mancuernas' },
+  { id: 'ex05', name: 'Dominadas', type: 'Fuerza', muscleGroup: 'Espalda', equipment: 'Peso Corporal' },
+  { id: 'ex06', name: 'Correr', type: 'Cardio', muscleGroup: 'Cuerpo Completo', equipment: 'Cinta' },
+  { id: 'ex07', name: 'Curl de Bíceps', type: 'Fuerza', muscleGroup: 'Brazos', equipment: 'Mancuernas' },
+  { id: 'ex08', name: 'Fondos de Tríceps', type: 'Fuerza', muscleGroup: 'Brazos', equipment: 'Peso Corporal' },
+  { id: 'ex09', name: 'Prensa de Piernas', type: 'Fuerza', muscleGroup: 'Piernas', equipment: 'Máquina' },
+  { id: 'ex10', name: 'Estiramiento de Isquiotibiales', type: 'Estiramiento', muscleGroup: 'Piernas', equipment: 'Peso Corporal' },
+  { id: 'ex11', name: 'Plancha', type: 'Fuerza', muscleGroup: 'Core', equipment: 'Peso Corporal' },
+  { id: 'ex12', name: 'Abdominales', type: 'Fuerza', muscleGroup: 'Core', equipment: 'Peso Corporal' },
 ];
 
 export const clients: Client[] = [
-  { id: 'cl01', name: 'John Doe', email: 'john.doe@example.com', lastActive: '2 days ago', planId: 'plan01' },
-  { id: 'cl02', name: 'Jane Smith', email: 'jane.smith@example.com', lastActive: 'Today', planId: 'plan02' },
-  { id: 'cl03', name: 'Peter Jones', email: 'peter.jones@example.com', lastActive: '1 week ago', planId: null },
-  { id: 'cl04', name: 'Mary Johnson', email: 'mary.j@example.com', lastActive: '3 hours ago', planId: 'plan01' },
+  { id: 'cl01', name: 'Juan Pérez', email: 'juan.perez@example.com', lastActive: 'Hace 2 días', planId: 'plan01' },
+  { id: 'cl02', name: 'Ana García', email: 'ana.garcia@example.com', lastActive: 'Hoy', planId: 'plan02' },
+  { id: 'cl03', name: 'Pedro Martínez', email: 'pedro.martinez@example.com', lastActive: 'Hace 1 semana', planId: null },
+  { id: 'cl04', name: 'María Rodríguez', email: 'maria.r@example.com', lastActive: 'Hace 3 horas', planId: 'plan01' },
 ];
 
 export const workoutPlans: WorkoutPlan[] = [
   {
     id: 'plan01',
-    name: 'Full Body Strength',
-    description: 'A 3-day per week plan for overall strength.',
+    name: 'Fuerza Cuerpo Completo',
+    description: 'Un plan de 3 días por semana para fuerza general.',
     days: [
       {
         day: 1,
-        name: 'Workout A',
+        name: 'Entrenamiento A',
         exercises: [
           { exerciseId: 'ex02', sets: 3, reps: '8-12', rest: '60s' },
           { exerciseId: 'ex01', sets: 3, reps: '8-12', rest: '60s' },
-          { exerciseId: 'ex05', sets: 3, reps: 'To Failure', rest: '90s' },
+          { exerciseId: 'ex05', sets: 3, reps: 'Al fallo', rest: '90s' },
         ],
       },
       {
         day: 2,
-        name: 'Workout B',
+        name: 'Entrenamiento B',
         exercises: [
           { exerciseId: 'ex03', sets: 1, reps: '5', rest: '120s' },
           { exerciseId: 'ex04', sets: 3, reps: '10-15', rest: '60s' },
-          { exerciseId: 'ex11', sets: 3, reps: '60s hold', rest: '45s' },
+          { exerciseId: 'ex11', sets: 3, reps: '60s', rest: '45s' },
         ],
       },
     ],
   },
   {
     id: 'plan02',
-    name: 'Cardio & Core',
-    description: 'Focus on cardiovascular health and core stability.',
+    name: 'Cardio y Core',
+    description: 'Enfocado en la salud cardiovascular y la estabilidad del core.',
     days: [
       {
         day: 1,
-        name: 'Session 1',
+        name: 'Sesión 1',
         exercises: [
           { exerciseId: 'ex06', sets: 1, reps: '30 mins', rest: 'N/A' },
           { exerciseId: 'ex12', sets: 3, reps: '15-20', rest: '30s' },
-          { exerciseId: 'ex11', sets: 3, reps: '45s hold', rest: '30s' },
+          { exerciseId: 'ex11', sets: 3, reps: '45s', rest: '30s' },
         ],
       },
     ],
@@ -105,18 +105,18 @@ export const workoutPlans: WorkoutPlan[] = [
 ];
 
 export const activityLogs: ActivityLog[] = [
-  { id: 'log01', date: '2024-07-20', planName: 'Full Body Strength', duration: '55 mins', satisfaction: 'good' },
-  { id: 'log02', date: '2024-07-18', planName: 'Full Body Strength', duration: '60 mins', satisfaction: 'good' },
-  { id: 'log03', date: '2024-07-16', planName: 'Full Body Strength', duration: '50 mins', satisfaction: 'neutral' },
-  { id: 'log04', date: '2024-07-13', planName: 'Full Body Strength', duration: '65 mins', satisfaction: 'good' },
-  { id: 'log05', date: '2024-07-11', planName: 'Full Body Strength', duration: '58 mins', satisfaction: 'bad' },
+  { id: 'log01', date: '2024-07-20', planName: 'Fuerza Cuerpo Completo', duration: '55 mins', satisfaction: 'good' },
+  { id: 'log02', date: '2024-07-18', planName: 'Fuerza Cuerpo Completo', duration: '60 mins', satisfaction: 'good' },
+  { id: 'log03', date: '2024-07-16', planName: 'Fuerza Cuerpo Completo', duration: '50 mins', satisfaction: 'neutral' },
+  { id: 'log04', date: '2024-07-13', planName: 'Fuerza Cuerpo Completo', duration: '65 mins', satisfaction: 'good' },
+  { id: 'log05', date: '2024-07-11', planName: 'Fuerza Cuerpo Completo', duration: '58 mins', satisfaction: 'bad' },
 ];
 
 export const monthlyActivity = [
-    { month: "January", workouts: 12 },
-    { month: "February", workouts: 15 },
-    { month: "March", workouts: 10 },
-    { month: "April", workouts: 18 },
-    { month: "May", workouts: 16 },
-    { month: "June", workouts: 20 },
+    { month: "Enero", workouts: 12 },
+    { month: "Febrero", workouts: 15 },
+    { month: "Marzo", workouts: 10 },
+    { month: "Abril", workouts: 18 },
+    { month: "Mayo", workouts: 16 },
+    { month: "Junio", workouts: 20 },
 ]

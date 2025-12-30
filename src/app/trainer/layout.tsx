@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  Dumbbell,
   Users,
   ClipboardList,
   LayoutDashboard,
@@ -25,11 +24,12 @@ import {
 } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Logo } from '@/components/logo';
 
 const navItems = [
-  { href: '/trainer/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '/trainer/clients', icon: Users, label: 'Clients' },
-  { href: '/trainer/workouts', icon: ClipboardList, label: 'Workouts' },
+  { href: '/trainer/dashboard', icon: LayoutDashboard, label: 'Panel' },
+  { href: '/trainer/clients', icon: Users, label: 'Clientes' },
+  { href: '/trainer/workouts', icon: ClipboardList, label: 'Entrenamientos' },
 ];
 
 export default function TrainerLayout({
@@ -44,9 +44,9 @@ export default function TrainerLayout({
       <Sidebar side="left" variant="sidebar" collapsible="icon">
         <SidebarHeader className="p-4">
           <Link href="/trainer/dashboard" className="flex items-center gap-2">
-            <Dumbbell className="w-8 h-8 text-sidebar-primary" />
+            <Logo className="w-8 h-8 text-sidebar-primary" />
             <span className="font-bold text-lg text-sidebar-primary font-headline group-data-[collapsible=icon]:hidden">
-              Fitness Hub
+              Calibrado Corporal
             </span>
           </Link>
         </SidebarHeader>
@@ -71,17 +71,17 @@ export default function TrainerLayout({
           <SidebarMenu>
             <SidebarMenuItem>
                 <Link href="#" legacyBehavior passHref>
-                    <SidebarMenuButton tooltip={{children: "Settings"}}>
+                    <SidebarMenuButton tooltip={{children: "Ajustes"}}>
                         <Settings />
-                        <span>Settings</span>
+                        <span>Ajustes</span>
                     </SidebarMenuButton>
                 </Link>
             </SidebarMenuItem>
              <SidebarMenuItem>
                 <Link href="/" legacyBehavior passHref>
-                    <SidebarMenuButton tooltip={{children: "Logout"}}>
+                    <SidebarMenuButton tooltip={{children: "Cerrar Sesión"}}>
                         <LogOut />
-                        <span>Logout</span>
+                        <span>Cerrar Sesión</span>
                     </SidebarMenuButton>
                 </Link>
             </SidebarMenuItem>
@@ -94,7 +94,7 @@ export default function TrainerLayout({
               </Avatar>
               <div className="flex flex-col group-data-[collapsible=icon]:hidden">
                 <span className="text-sm font-medium text-sidebar-foreground">Alex Smith</span>
-                <span className="text-xs text-sidebar-foreground/70">Trainer</span>
+                <span className="text-xs text-sidebar-foreground/70">Entrenador</span>
               </div>
           </div>
         </SidebarFooter>
@@ -102,7 +102,7 @@ export default function TrainerLayout({
       <SidebarInset>
         <header className="flex items-center justify-between p-4 border-b bg-card md:justify-end">
             <SidebarTrigger className="md:hidden"/>
-            <p className="text-sm font-medium">Welcome back, Alex!</p>
+            <p className="text-sm font-medium">¡Bienvenido de nuevo, Alex!</p>
         </header>
         <main className="p-4 sm:p-6 lg:p-8 animate-in fade-in-50 duration-300">
             {children}
